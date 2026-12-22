@@ -1,0 +1,19 @@
+name: تحديث كل ساعة
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  push: { branches: [main] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: site }
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: git fetch -q origin gh-pages && git show FETCH_HEAD:data.json > /tmp/prev.json || true
+      - run: node scripts/update.mjs /tmp/prev.json
+      - run: scripts/publish.sh

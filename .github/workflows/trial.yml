@@ -1,0 +1,27 @@
+name: نسخة تجريبية
+on:
+  issues: { types: [opened, reopened, closed] }
+permissions: { contents: write, issues: write }
+concurrency: { group: 'trial-${{ github.event.issue.number }}' }
+jobs:
+  trial:
+    if: startsWith(github.event.issue.title, 'نسخة تجريبية') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      BODY: ${{ github.event.issue.body }}
+      ACTION: ${{ github.event.action }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: git fetch -q origin gh-pages && git show FETCH_HEAD:data.json > /tmp/prev.json || true
+      - run: node scripts/update.mjs /tmp/prev.json
+      - run: node scripts/trial.mjs
+      - name: حفظ القائمة
+        run: |
+          git config user.name allapp; git config user.email actions@github.com
+          git add -A trials
+          git diff --cached --quiet || { git commit -qm "نسخة تجريبية t$ISSUE: $ACTION"; for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 3)); done; exit 1; }
+      - run: node scripts/update.mjs /tmp/prev.json && scripts/publish.sh
