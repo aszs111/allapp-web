@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>نسخة تجريبية</title>
+<style>@font-face{font-family:Markazi;src:url(markazi.ttf);font-weight:400 700}*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}body{background:#14303a;color:#fff;font:21px/1.45 Markazi,serif;display:flex;flex-direction:column}
+#g{margin:auto;padding:24px;text-align:center;max-width:460px}h1{font-size:40px;margin:0 0 8px;line-height:1.1}
+input,button{font:inherit;min-height:50px;width:100%;border:0;border-radius:12px;margin-top:12px;text-align:center}button{background:#f26b4c;color:#24100a;font-weight:600}
+#bar{padding:4px 14px;font-size:16px;text-align:center}iframe{flex:1;border:0;width:100%;background:#fff}</style></head><body>
+<div id="g"><h1 id="n">نسخة تجريبية</h1><p id="m">جارٍ التحقق…</p><form id="f" hidden><input id="c" dir="ltr" aria-label="رمز التفعيل" autocomplete="off"><button>تفعيل</button></form><button id="l" hidden>السماح بالموقع</button></div>
+<div id="bar" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),id=(location.hash.match(/^#(t\d+)$/)||[])[1],K='allapp.trial.'+id,DAY=864e5;
+let T,S,frame,spot;const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
+const now=()=>{S.seen=Math.max(Date.now(),S.seen||0);S.first??=S.seen;save();return S.seen};
+const km=(a,b)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(b.lat-a.lat)/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(r(b.lng-a.lng)/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+function why(){const t=now();
+  if(T.endMs&&t>=T.endMs)return'انتهى تاريخ هذه النسخة التجريبية.';if(T.days&&t-S.first>=T.days*DAY)return'انتهت أيام التجربة.';
+  if(T.opens&&S.opens>T.opens)return'انتهى عدد مرات الفتح المسموح بها.';if(T.minutes&&(S.used||0)>=T.minutes*6e4)return'انتهت مدة الاستعمال المسموح بها.';
+  if(T.zones&&!T.zones.includes(Intl.DateTimeFormat().resolvedOptions().timeZone))return'هذه النسخة لا تعمل في هذا البلد.';
+  if(T.codeHash&&!S.code)return'#';if(T.area){if(!spot)return'؟';if(km(spot,T.area)>T.area.km)return'هذه النسخة تعمل داخل منطقة محددة، وأنت خارجها الآن.'}return''}
+function go(){const w=why();$('f').hidden=w!=='#';$('l').hidden=w!=='؟';$('g').hidden=!w;$('bar').hidden=!!w;
+  if(w){frame?.remove();frame=null;$('m').textContent=w==='#'?'أدخل رمز التفعيل الذي وصلك.':w==='؟'?'هذه النسخة تعمل داخل منطقة محددة، فاسمح بالموقع للتحقق.':w;return}
+  const e=Math.min(T.days?S.first+T.days*DAY:1/0,T.endMs||1/0),l=[];if(e<1/0)l.push('الأيام الباقية: '+Math.ceil((e-S.seen)/DAY));if(T.opens)l.push('مرات الفتح الباقية: '+Math.max(0,T.opens-S.opens));if(T.minutes)l.push('الدقائق الباقية: '+Math.max(0,Math.ceil(T.minutes-(S.used||0)/6e4)));
+  $('bar').textContent=['نسخة تجريبية',...l].join(' · ');
+  if(!frame){frame=document.createElement('iframe');frame.src=T.target;frame.title=T.name;frame.allow='microphone; camera; geolocation; fullscreen; clipboard-write; accelerometer; gyroscope; magnetometer; autoplay';document.body.append(frame)}}
+$('f').onsubmit=async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(T.salt+$('c').value.trim().toUpperCase()));if(Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')===T.codeHash){S.code=1;save();go()}else $('m').textContent='الرمز غير صحيح.'};
+$('l').onclick=()=>navigator.geolocation.getCurrentPosition(p=>{spot={lat:p.coords.latitude,lng:p.coords.longitude};go()},()=>$('m').textContent='تعذّر الوصول إلى موقعك. فعّل الموقع ثم أعد المحاولة.');
+(async()=>{try{const r=await fetch(`trials/${id}.json`,{cache:'no-store'});if(!id||!r.ok)throw 0;T=await r.json()}catch{$('m').textContent='هذا الرابط أُلغي أو غير صحيح.';return}
+  try{S=JSON.parse(localStorage.getItem(K))||{}}catch{S={}}
+  $('n').textContent=document.title=T.name;S.opens=(S.opens||0)+1;save();go();if(T.area&&why()==='؟')$('l').click();
+  setInterval(()=>{if(!document.hidden&&frame){S.used=(S.used||0)+1e4;save();go()}},1e4)})();
+}</script></body></html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تطبيقاتي</title>
+<meta name="claude:search" content="دليل تطبيقات شخصي بالعربية: شبكة أيقونات ثم بطاقة لكل تطبيق فيها نبذته وعدد تحديثاته وإصداراته وروابط التنزيل والويب والمستودعات. يمكن البحث والتصفية والترتيب والمشاركة وطلب نسخة تجريبية بشروط. رأس بترولي داكن ولمسات مرجانية بخط المركزي. App launcher, portfolio, app store page.">
+<meta name="theme-color" content="#14303a"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Markazi;src:url(markazi.ttf);font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1d24);--ink:light-dark(#14262d,#eaf1f2);--soft:light-dark(#50656d,#a5bac0);--line:light-dark(#d5dfe2,#26404a);--fill:light-dark(#e9f0f1,#17323c);--deep:#14303a;--acc:#f26b4c;--link:light-dark(#b23a1c,#ff9a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 Markazi,"Markazi Text",serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:var(--link)}button,input,select{font:inherit;color:inherit}[hidden]{display:none!important}
+.in{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 16px;border:0;border-radius:12px;background:var(--fill);color:var(--ink);text-decoration:none;cursor:pointer;text-align:center}
+.b.go{background:var(--acc);color:#24100a;font-weight:600}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);color:#fff;padding-block:22px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:44px;line-height:1.05}
+header .b{background:#24505e;color:#fff}
+#sum{color:#c3d7dc;margin:4px 0 18px}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:14px 8px}
+#wall a{color:#fff;text-decoration:none;text-align:center;font-size:16px;line-height:1.15}
+.ic{display:grid;place-items:center;width:60px;height:60px;border-radius:15px;object-fit:cover;background:#2b5f6f;color:#fff;font-size:30px;font-weight:600;flex:none}
+#wall .ic{margin:0 auto 5px}
+</style>
+<header><div class="in"><div class="top"><h1>تطبيقاتي</h1><button class="b" id="shareAll">مشاركة الصفحة</button></div>
+<p id="sum">جارٍ التحميل…</p><nav id="wall" aria-label="كل التطبيقات"></nav></div></header>
+<style>
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;padding-block:18px 10px}
+.tools input,.tools select,dialog input,dialog select{min-height:46px;width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px 14px}
+#cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}#cats .b{flex:none}#cats [aria-pressed=true]{background:var(--acc);color:#24100a;font-weight:600}
+</style>
+<main class="in"><div class="tools"><input id="q" type="search" placeholder="ابحث باسم أو وصف" aria-label="بحث"><select id="sort" aria-label="الترتيب"><option value="last">الأحدث</option><option value="commits">الأكثر تحديثًا</option><option value="name">الاسم</option><option value="cat">القسم</option></select></div>
+<div id="cats"></div>
+<style>
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 36px}
+article{border-top:1px solid var(--line);padding-block:18px;scroll-margin-top:8px;display:flex;flex-direction:column;gap:10px}
+article:target{background:var(--fill);box-shadow:0 0 0 10px var(--fill);border-radius:6px}
+.hd{display:flex;gap:12px;align-items:center}h2{font-size:28px;line-height:1.1}.hd small{color:var(--soft);font-size:17px}
+.st{display:flex;gap:20px;flex-wrap:wrap}.st b{display:block;color:var(--ink);font-size:26px;line-height:1}.st span{font-size:16px;color:var(--soft);line-height:1.3}
+.ac{display:flex;gap:8px;flex-wrap:wrap}.nt{font-size:16px;color:var(--soft)}
+details{font-size:17px}summary{cursor:pointer;min-height:36px;color:var(--link)}details ul{margin:4px 0 8px;padding-inline-start:18px}details li{margin-bottom:5px;overflow-wrap:anywhere}
+bdi{unicode-bidi:isolate}
+</style>
+<div id="list"></div><p id="none" hidden>لا نتائج. جرّب كلمة أخرى.</p>
+<section id="tr" hidden><h2 style="margin-top:28px">النسخ التجريبية السارية</h2><div id="trs"></div></section></main>
+<style>
+footer{background:var(--deep);color:#c3d7dc;margin-top:36px;padding-block:20px}footer a{color:#fff}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:12px;z-index:9}
+dialog{border:0;border-radius:18px;padding:20px;width:min(560px,calc(100vw - 20px));max-height:92dvh;overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04141bcc}
+dialog h3{font-size:22px;margin:16px 0 6px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g label,.w{display:block;font-size:17px}.w{margin-top:10px}#tcs{display:flex;flex-wrap:wrap;gap:4px 14px;max-height:150px;overflow:auto;font-size:17px}#tcs input{width:20px;min-height:20px;vertical-align:middle}
+#pre{display:flex;flex-wrap:wrap;gap:8px}.end{display:flex;gap:10px;margin-top:16px}
+.tl{border-top:1px solid var(--line);padding-block:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.tl p{flex:1 1 240px}
+</style>
+<footer><div class="in"><p id="ft"></p></div></footer>
+<dialog id="dlg" aria-labelledby="tt"><h2 id="tt"></h2>
+<h3>اقتراحات جاهزة</h3><div id="pre"></div>
+<label class="w">النوع والملف<select id="tk"></select></label>
+<label class="w">لمن هذه النسخة؟ (اختياري)<input id="tto" maxlength="60" placeholder="مثل: تجربة الزملاء"></label>
+<h3>شروط العمل</h3><p class="nt">اترك ما لا تريده فارغًا. إذا اجتمعت شروط لزم تحققها كلها.</p>
+<div class="g"><label>عدد الأيام من أول فتح<input id="td" type="number" min="1" max="365" inputmode="numeric"></label>
+<label>آخر يوم للعمل<input id="te" type="date"></label>
+<label>عدد مرات الفتح<input id="top" type="number" min="1" max="1000" inputmode="numeric"></label>
+<label>مجموع دقائق الاستعمال<input id="tm" type="number" min="1" max="10000" inputmode="numeric"></label>
+<label>رمز تفعيل<input id="tc" dir="ltr" maxlength="20" autocomplete="off"></label>
+<label>&nbsp;<button class="b" id="gen" type="button" style="width:100%">ولّد رمزًا</button></label></div>
+<h3>البلد</h3><div id="tcs"></div>
+<h3>داخل منطقة</h3><div class="g"><label>الإحداثيات<input id="ta" dir="ltr" placeholder="24.7136, 46.6753"></label><label>نصف القطر بالكيلومتر<input id="tr2" type="number" min="0.1" max="2000" step="0.1" value="5" inputmode="decimal"></label></div>
+<p id="terr" class="nt" role="status" style="margin-top:12px"></p>
+<div class="end"><a class="b go" id="send" target="_blank" rel="noopener">أنشئ النسخة</a><button class="b" id="cls">إغلاق</button></div>
+<p class="nt" style="margin-top:10px">يفتح طلبًا جاهزًا في GitHub. اضغط فيه زر الإرسال، ثم يصلك الرابط في الطلب نفسه بعد دقائق.</p></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const SITE='https://aszs111.github.io/allapp-web/',GH='https://github.com/aszs111/';
+const nf=n=>Number(n).toLocaleString('en');
+const safe=u=>/^https?:\/\//.test(u)?E(u):'#';
+const day=s=>new Date(s).toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'});
+const ago=s=>{const m=(Date.now()-new Date(s))/6e4,r=new Intl.RelativeTimeFormat('ar-u-nu-latn',{numeric:'auto'});return m<60?r.format(-Math.max(1,Math.round(m)),'minute'):m<1440?r.format(-Math.round(m/60),'hour'):m<43200?r.format(-Math.round(m/1440),'day'):day(s)};
+const mb=n=>n>1e5?` · ${(n/1048576).toFixed(n>1e7?0:1)} م.ب`:'';
+let D,cat=-1,cur;
+const mem=(k,v)=>{try{return v===undefined?localStorage.getItem('allapp.'+k):localStorage.setItem('allapp.'+k,v)}catch{return null}};
+const icon=a=>a.icon?`<img class="ic" src="icons/${E(a.id)}.png" alt="">`:`<span class="ic" aria-hidden="true">${E(a.name.trim()[0])}</span>`;
+let tt;const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,2600)};
+async function share(title,text,url){
+  if(navigator.share)try{await navigator.share({title,text,url});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(`${text}\n${url}`);toast('نُسخ النص والرابط، الصقه حيث تريد')}catch{toast(url)}
+}
+const kinds={android:'أندرويد',web:'ويب',ios:'آيفون',support:'مساند'};
+function card(a){
+  const k=[...new Set([...a.repos.filter(r=>r.role!=='support').map(r=>kinds[r.role]),...(a.webs.length?['ويب']:[])])].join(' و');
+  const f=a.apks[0],w=a.webs.filter(w=>!w.claude),c=a.webs.filter(w=>w.claude),git=a.repos.length;
+  return `<article id="app-${E(a.id)}"><div class="hd">${icon(a)}<div><h2>${E(a.name)}</h2><small>${E(k)}${a.ver?` · الإصدار <bdi>${E(a.ver)}</bdi>`:''}</small></div></div>
+<p>${E(a.blurb)}</p>
+<div class="st">${git?`<span><b>${nf(a.commits)}</b>تحديث</span>${a.releases?`<span><b>${nf(a.releases)}</b>إصدار</span>`:''}`:''}<span><b>${E(ago(a.last))}</b>آخر تحديث</span></div>
+<div class="ac">${f?`<a class="b go" href="${safe(f.url)}">تنزيل${mb(f.size)}</a>`:''}${w.map(x=>`<a class="b${f?'':' go'}" href="${safe(x.url)}">${E(x.label||'فتح الويب')}</a>`).join('')}${c.map(x=>`<a class="b${git?'':' go'}" href="${safe(x.url)}">${E(x.label)}</a>`).join('')}
+<button class="b" data-share="${E(a.id)}">مشاركة</button>${f||a.webs.some(x=>x.git)?`<button class="b" data-trial="${E(a.id)}">نسخة تجريبية</button>`:''}</div>
+${!f&&a.repos.some(r=>r.role==='android')?`<p class="nt">لا يوجد ملف APK جاهز لهذا التطبيق.</p>`:''}
+${git?`<details><summary>المستودعات والملفات</summary><ul>${a.repos.map(r=>`<li><a href="${GH}${E(r.n)}"><bdi>${E(r.n)}</bdi></a> ${E(r.label||kinds[r.role])}، ${r.private?'خاص':'عام'}: ${nf(r.commits)} تحديث، آخرها ${E(ago(r.last))}</li>`).join('')}${a.apks.length>1||(f&&f.kind==='artifact')?a.apks.map(x=>`<li><a href="${safe(x.url)}"><bdi>${E(x.name)}</bdi></a>${mb(x.size)}</li>`).join(''):''}</ul>${a.msg?`<p class="nt">آخر تعديل: ${E(a.msg)}</p>`:''}</details>`:''}</article>`}
+function draw(){
+  const n=s=>s.replace(/[\u064b-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase(),q=n($('q').value.trim()),s=$('sort').value;
+  const L=D.apps.filter(a=>(cat<0||a.cat===cat)&&(!q||n([a.name,a.blurb,a.id,...a.repos.map(r=>r.n)].join(' ')).includes(q))).sort((a,b)=>s==='last'?new Date(b.last)-new Date(a.last):s==='commits'?b.commits-a.commits:s==='name'?a.name.localeCompare(b.name,'ar'):a.cat-b.cat);
+  $('list').innerHTML=L.map(card).join('');$('none').hidden=L.length>0;
+  $('cats').innerHTML=['الكل',...D.cats].map((c,i)=>`<button class="b" data-cat="${i-1}" aria-pressed="${cat===i-1}">${E(c)}</button>`).join('');
+}
+const conds=t=>[t.days&&`${t.days} يوم`,t.end&&`حتى ${t.end}`,t.opens&&`${t.opens} فتحة`,t.minutes&&`${t.minutes} دقيقة`,t.countries&&t.countries.map(c=>D.countries.find(x=>x[0]===c)?.[1]).join('، '),t.area&&`ضمن ${t.area.km} كم`,t.salt&&'برمز'].filter(Boolean).join(' · ');
+function all(){
+  const A=D.apps,s=k=>A.reduce((n,a)=>n+a[k],0);
+  $('sum').textContent=`${A.length} تطبيقًا، ${nf(s('commits'))} تحديثًا، ${nf(s('releases'))} إصدارًا. آخر فحص ${ago(D.checked)}`;
+  $('wall').innerHTML=A.map(a=>`<a href="#app-${E(a.id)}">${icon(a)}${E(a.name)}</a>`).join('');
+  $('tr').hidden=!D.trials.length;
+  $('trs').innerHTML=D.trials.map(t=>`<div class="tl"><p><b>${E(t.name)}</b>${t.to?` – ${E(t.to)}`:''}<br><span class="nt">${t.kind==='web'?'ويب':'أندرويد'} · ${E(conds(t))}</span></p><button class="b go" data-ts="${E(t.id)}">مشاركة</button><a class="b" href="${GH}allapp-web/issues/${E(t.id.slice(1))}">إدارة وإلغاء</a></div>`).join('');
+  $('ft').textContent=`يُفحص GitHub كل ساعة. «تحديث» هو كل تعديل حُفظ في المستودع، و«إصدار» هو كل نسخة نُشرت للتنزيل. صفحات كلود لا يصلها الفحص، فتاريخها ثابت.`;
+  draw();
+}
+async function load(first){try{const r=await fetch('data.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const n=await r.json();if(!D||n.checked!==D.checked){D=n;all();if(first&&location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()}else $('sum').textContent=$('sum').textContent.replace(/آخر فحص.*/,'آخر فحص '+ago(D.checked))}catch{if(!D)$('sum').textContent='تعذّر تحميل البيانات. تحقق من الاتصال ثم أعد فتح الصفحة.'}}
+$('sort').value=mem('sort')||'last';if(!$('sort').value)$('sort').value='last';
+$('q').oninput=draw;$('sort').onchange=()=>{mem('sort',$('sort').value);draw()};
+$('shareAll').onclick=()=>share('تطبيقاتي','تطبيقاتي: نبذة كل تطبيق وروابط تنزيله وفتحه.',SITE);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.dataset;
+  if(g.cat){cat=+g.cat;draw()}
+  if(g.share){const a=D.apps.find(x=>x.id===g.share),w=a.webs.find(x=>!x.claude),f=!a.private&&a.apks[0];share(a.name,`${a.name}: ${a.blurb}${f&&w?`\nتنزيل أندرويد: ${f.url}`:''}`,w?w.url:f?f.url:a.webs[0]?.url||SITE+'#app-'+a.id)}
+  if(g.ts){const t=D.trials.find(x=>x.id===g.ts);share(t.name,`نسخة تجريبية من «${t.name}» (${conds(t)})`,t.url)}
+  if(g.trial)open(g.trial)});
+// مُنشئ النسخ التجريبية
+const add=n=>{const d=new Date();d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const mk=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[b%31]).join('');
+const P=[['أسبوع تجربة',()=>{$('td').value=7;$('te').value=add(30)}],['لشخص محدد',()=>{$('tc').value=mk();$('td').value=14}],['لمناسبة',()=>{$('te').value=add(3)}],['داخل السعودية',()=>{const c=document.querySelector('#tcs [value=SA]');if(c)c.checked=true;$('td').value=30}],['عرض سريع',()=>{$('top').value=5;$('tm').value=60}],['حول مكان',()=>{$('tr2').value=5;$('te').value=add(30);$('ta').focus()}]];
+const clear=()=>{for(const i of['td','te','top','tm','tc','ta','tto'])$(i).value='';document.querySelectorAll('#tcs input').forEach(c=>c.checked=false)};
+function open(id){cur=D.apps.find(a=>a.id===id);clear();$('tt').textContent='نسخة تجريبية من '+cur.name;
+  $('tcs').innerHTML=D.countries.map(([c,n])=>`<label><input type="checkbox" value="${c}"> ${E(n)}</label>`).join('');
+  $('tk').innerHTML=cur.apks.map((f,i)=>`<option value="apk,${i}">أندرويد: ${E(f.name)}</option>`).join('')+cur.webs.filter(w=>w.git).map((w,i)=>`<option value="web,${i}">ويب${w.label?': '+E(w.label):''}</option>`).join('');
+  P[0][1]();$('dlg').showModal();$('dlg').scrollTop=0;build()}
+let seq=0;
+async function build(){const me=++seq,[k,i]=$('tk').value.split(','),q={app:cur.id,kind:k};q[k==='web'?'web':'file']=+i;
+  let err='';if($('tto').value.trim())q.to=$('tto').value.trim();
+  for(const[id,n]of[['td','days'],['top','opens'],['tm','minutes']])if($(id).value){if(!$(id).checkValidity())err='راجع الأرقام المدخلة.';q[n]=+$(id).value}
+  if($('te').value)q.end=$('te').value;
+  const cs=[...document.querySelectorAll('#tcs input:checked')].map(c=>c.value);if(cs.length)q.countries=cs;
+  if($('ta').value.trim()){const m=$('ta').value.match(/(-?\d+(?:\.\d+)?)\s*[,،\s]\s*(-?\d+(?:\.\d+)?)/);if(m&&Math.abs(m[1])<=90&&Math.abs(m[2])<=180&&+$('tr2').value>=0.1)q.area={lat:+m[1],lng:+m[2],km:+$('tr2').value};else err='اكتب الإحداثيات هكذا: 24.7136, 46.6753 مع نصف القطر.'}
+  const code=$('tc').value.trim().toUpperCase();
+  if(code){if(code.length<6)err='الرمز ستة أحرف على الأقل.';else{const hx=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');q.salt=hx(crypto.getRandomValues(new Uint8Array(8)));q.codeHash=hx(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(q.salt+code)))}}
+  if(me!==seq)return;
+  if(!err&&!['days','opens','minutes','end','countries','area','codeHash'].some(x=>q[x]))err='اختر شرطًا واحدًا على الأقل.';
+  $('terr').textContent=err||(code?`احفظ الرمز ${code} وأرسله مع الرابط، فلن يظهر في الطلب.`:k==='apk'?'من عنده النسخة الكاملة يحذفها قبل تثبيت التجريبية.':'شرط الويب يحرس هذا الرابط فقط، ومن يعرف الرابط الأصلي يفتحه.');
+  const s=$('send');if(err){s.removeAttribute('href');s.style.opacity=.45}else{s.style.opacity=1;s.href=`${GH}allapp-web/issues/new?title=${encodeURIComponent('نسخة تجريبية: '+cur.name)}&body=${encodeURIComponent('اضغط زر الإرسال دون تعديل النص.\n\n```json\n'+JSON.stringify(q,null,1)+'\n```')}`}}
+$('pre').innerHTML=P.map((p,i)=>`<button class="b" type="button" data-p="${i}">${p[0]}</button>`).join('');
+$('pre').onclick=e=>{const i=e.target.dataset.p;if(i){clear();P[i][1]();build()}};
+$('dlg').addEventListener('input',build);$('gen').onclick=()=>{$('tc').value=mk();build()};$('cls').onclick=()=>$('dlg').close();
+addEventListener('claude:export',e=>D&&e.detail.setRows('#list',D.apps.map(a=>({التطبيق:a.name,النبذة:a.blurb,التحديثات:a.commits,الإصدارات:a.releases,الإصدار:a.ver,التنزيل:a.apks[0]?.url||'',الويب:a.webs.map(w=>w.url).join(' ')}))));
+load(true);setInterval(load,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}</script></body></html>
